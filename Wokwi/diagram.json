@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "HW3-PUB",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -139.3, "left": -43.4, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -86.1,
+      "left": -149.4,
+      "attrs": { "temperature": "30", "humidity": "60" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -51.6,
+      "left": 90.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -33.6,
+      "left": 124.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht1:VCC", "red", [ "v48", "h-178.1", "h-14.2" ] ],
+    [ "esp:GND.2", "dht1:GND", "black", [ "h-50", "v-10" ] ],
+    [ "esp:D15", "dht1:SDA", "blue", [ "h15", "v76.6", "h-197.8" ] ],
+    [ "esp:D22", "r1:1", "green", [ "h40" ] ],
+    [ "r1:2", "led1:A", "green", [ "h10" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h60" ] ]
+  ],
+  "dependencies": {}
+}
